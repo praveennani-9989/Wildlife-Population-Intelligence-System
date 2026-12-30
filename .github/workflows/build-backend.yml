@@ -1,0 +1,36 @@
+name: Build Wildlife Backend
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE_NAME: ghcr.io/praveennani-9989/wildlife-backend:latest
+
+jobs:
+  build-backend:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -f Dockerfile.backend -t $IMAGE_NAME .
+
+      - name: Test AI models
+        run: |
+          docker run --rm $IMAGE_NAME python -c "from ultralytics import YOLO; import tensorflow as tf; YOLO('models/best.pt'); model=tf.keras.models.load_model('models/audio_model_v2_77.keras', compile=False); print('Both AI models loaded:', model.output_shape)"
+
+      - name: Login to GitHub Container Registry
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+
+      - name: Publish Docker image
+        run: docker push $IMAGE_NAME
