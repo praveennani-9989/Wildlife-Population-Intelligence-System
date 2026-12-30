@@ -1,0 +1,43 @@
+﻿# ============================================================
+# Wildlife Population Intelligence System â€” Python Dependencies
+# ============================================================
+
+# --- Web Framework ---
+fastapi==0.110.0
+uvicorn[standard]==0.28.0
+
+# --- Database ---
+sqlalchemy==2.0.28
+psycopg2-binary>=2.9.12
+geoalchemy2==0.14.4
+pymongo==4.6.2
+
+# --- Authentication & Security ---
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+
+# --- File Upload & Validation ---
+python-multipart==0.0.9
+
+# --- Configuration ---
+pydantic-settings==2.2.1
+pydantic[email]==2.6.4
+python-dotenv==1.0.0
+
+# --- YOLOv8 Image Detection ---
+ultralytics>=8.0.0
+Pillow>=10.0.0
+opencv-python-headless>=4.8.0
+
+# --- Audio Detection ---
+tensorflow>=2.13.0
+librosa>=0.10.0
+soundfile>=0.12.1
+numpy>=1.24.0
+
+# --- Data Export ---
+pandas>=2.0.0
+
+# --- Testing ---
+pytest>=8.0.0
+httpx>=0.27.0

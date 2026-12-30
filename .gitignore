@@ -1,0 +1,67 @@
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+
+# Python virtual environments
+.venv/
+.venv*/
+venv/
+env/
+
+# Python cache and build files
+__pycache__/
+*.py[cod]
+.Python
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Uploaded files
+/uploads/
+
+# Training datasets
+/Datasets/
+
+# Node and React
+node_modules/
+Frontend/dist/
+
+# IDE and operating system files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Docker volumes
+postgres_data/
+mongo_data/
+
+# Local caches and databases
+Ultralytics/
+.cache_yolo/
+tests/*.db
+*.sqlite3
+*.dump
+*.bak
+
+# Keep required trained AI models for deployment
+# models/*.pt
+# models/*.keras
+*.save
+/requirements-backup.txt
+*.save
+/requirements-backup.txt
+
+*.save
+/requirements-backup.txt
